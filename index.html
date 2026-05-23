@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tesis XRP 2026-2028 | Abdellah Afdaqui Trejo</title>
+  <meta name="description" content="Informe institucional sobre XRP, XRPL, RLUSD, colateral haircutado, velocity, float efectivo, ILP, open-loop routing y transición hacia una arquitectura financiera multipolar.">
+  <meta name="author" content="Abdellah Afdaqui Trejo">
+  <meta property="og:title" content="Tesis XRP 2026-2028">
+  <meta property="og:description" content="Informe macroeconómico, geopolítico y microestructural sobre XRP y la liquidez programable.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tesis XRP 2026-2028">
+  <meta name="twitter:description" content="50 páginas sobre XRP, XRPL, colateral digital, RLUSD, ILP, open-loop routing y escenarios 2026-2028.">
+  <meta name="twitter:image" content="assets/cover.png">
+  <style>
+    :root{
+      --bg:#07111f;
+      --panel:#0d1b2d;
+      --panel2:#10243d;
+      --ink:#eef6ff;
+      --muted:#a9bdd4;
+      --line:rgba(255,255,255,.14);
+      --gold:#d7b46a;
+      --blue:#59a6ff;
+      --green:#50e3a4;
+      --danger:#ff6b7a;
+      --shadow:0 24px 70px rgba(0,0,0,.35);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(89,166,255,.22), transparent 34%),
+        radial-gradient(circle at 86% 20%, rgba(215,180,106,.20), transparent 32%),
+        linear-gradient(180deg, #07111f 0%, #091726 45%, #050b14 100%);
+      min-height:100vh;
+    }
+    a{color:inherit}
+    .wrap{width:min(1180px, calc(100% - 32px)); margin:0 auto}
+    header{
+      padding:28px 0 10px;
+      border-bottom:1px solid var(--line);
+      backdrop-filter: blur(10px);
+      position:sticky;
+      top:0;
+      z-index:5;
+      background:rgba(7,17,31,.76);
+    }
+    nav{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}
+    .orb{
+      width:38px;height:38px;border-radius:50%;
+      background:linear-gradient(135deg,var(--blue),var(--gold));
+      box-shadow:0 0 35px rgba(89,166,255,.45);
+    }
+    .navlinks{display:flex;gap:18px;color:var(--muted);font-size:14px}
+    .navlinks a{text-decoration:none}
+    .hero{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:44px;
+      align-items:center;
+      padding:70px 0 44px;
+    }
+    .kicker{
+      color:var(--gold);
+      text-transform:uppercase;
+      font-weight:800;
+      font-size:13px;
+      letter-spacing:.16em;
+      margin-bottom:16px;
+    }
+    h1{
+      margin:0;
+      font-size:clamp(42px, 7vw, 78px);
+      line-height:.95;
+      letter-spacing:-.06em;
+    }
+    .lead{
+      margin:24px 0 0;
+      color:var(--muted);
+      font-size:19px;
+      line-height:1.65;
+      max-width:690px;
+    }
+    .author{
+      margin-top:18px;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 14px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:#dceaff;
+      background:rgba(255,255,255,.05);
+      font-weight:700;
+    }
+    .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:15px 20px;border-radius:999px;text-decoration:none;font-weight:800;
+      transition:.2s transform ease,.2s border ease,.2s background ease;
+      border:1px solid transparent;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .primary{background:linear-gradient(135deg,var(--gold),#f3d994);color:#06101d}
+    .secondary{border-color:var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
+    .note{margin-top:14px;color:var(--muted);font-size:13px}
+    .covercard{
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .covercard:before{
+      content:"";position:absolute;inset:-80px -40px auto auto;
+      width:240px;height:240px;border-radius:50%;
+      background:rgba(215,180,106,.16);
+      filter:blur(10px);
+    }
+    .covercard img{
+      width:100%;display:block;border-radius:18px;border:1px solid rgba(255,255,255,.12);
+      background:#0c1422;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+      margin:20px 0 46px;
+    }
+    .stat{
+      padding:20px;
+      border:1px solid var(--line);
+      border-radius:22px;
+      background:rgba(255,255,255,.055);
+    }
+    .stat b{font-size:26px;display:block;color:#fff}
+    .stat span{color:var(--muted);font-size:13px}
+    section{padding:48px 0;border-top:1px solid var(--line)}
+    h2{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 16px;letter-spacing:-.035em}
+    .sectionlead{color:var(--muted);font-size:18px;line-height:1.65;max-width:900px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+    .card{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.055);
+      border-radius:22px;
+      padding:22px;
+      min-height:190px;
+    }
+    .card h3{margin:0 0 10px;font-size:18px}
+    .card p{margin:0;color:var(--muted);line-height:1.6}
+    .pill{
+      display:inline-block;
+      color:#06101d;
+      background:var(--green);
+      border-radius:999px;
+      padding:5px 9px;
+      font-weight:900;
+      font-size:12px;
+      margin-bottom:12px;
+    }
+    .risk{background:var(--danger);color:white}
+    .tablewrap{
+      margin-top:28px;
+      border:1px solid var(--line);
+      border-radius:22px;
+      overflow:hidden;
+      background:rgba(255,255,255,.055);
+    }
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{padding:16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+    th{background:rgba(89,166,255,.14);color:#ddecff}
+    tr:last-child td{border-bottom:0}
+    .footer{
+      padding:40px 0 60px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .downloadbar{
+      margin-top:28px;
+      padding:24px;
+      border-radius:24px;
+      background:linear-gradient(135deg, rgba(215,180,106,.18), rgba(89,166,255,.12));
+      border:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+    .downloadbar strong{font-size:22px}
+    .sources a{display:block;color:var(--muted);margin:10px 0;word-break:break-word}
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;padding-top:42px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .cards{grid-template-columns:1fr}
+      header{position:relative}
+      .navlinks{display:none}
+    }
+    @media(max-width:540px){
+      .grid{grid-template-columns:1fr}
+      th,td{padding:12px;font-size:13px}
+      .btn{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="brand"><span class="orb"></span><span>Tesis XRP 2026-2028</span></div>
+        <div class="navlinks">
+          <a href="#tesis">Tesis</a>
+          <a href="#escenarios">Escenarios</a>
+          <a href="#fuentes">Fuentes</a>
+          <a href="tesis-xrp-2026-2028-abdellah-afdaqui-trejo.pdf">PDF</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <div class="kicker">Informe institucional - v4.5 extendida</div>
+        <h1>XRP, XRPL y la liquidez programable</h1>
+        <p class="lead">
+          Una tesis macroeconómica, geopolítica y microestructural sobre el papel potencial de XRP como bridge neutral,
+          colateral haircutado y conector open-loop en una arquitectura financiera multipolar.
+        </p>
+        <div class="author">Autor: Abdellah Afdaqui Trejo</div>
+        <div class="cta">
+          <a class="btn primary" href="tesis-xrp-2026-2028-abdellah-afdaqui-trejo.pdf" download>Descargar informe PDF</a>
+          <a class="btn secondary" href="tesis-xrp-2026-2028-abdellah-afdaqui-trejo.pdf" target="_blank" rel="noopener">Ver en el navegador</a>
+        </div>
+        <p class="note">Documento de análisis. No constituye asesoramiento financiero, fiscal ni legal.</p>
+      </div>
+      <div class="covercard">
+        <img src="assets/cover.png" alt="Portada del informe Tesis XRP 2026-2028">
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="stat"><b>50</b><span>páginas de informe</span></div>
+      <div class="stat"><b>2026-2028</b><span>horizonte de tesis</span></div>
+      <div class="stat"><b>v4.5</b><span>versión extendida</span></div>
+      <div class="stat"><b>PDF</b><span>descarga directa</span></div>
+    </div>
+
+    <section id="tesis">
+      <h2>La idea central</h2>
+      <p class="sectionlead">
+        La tesis no afirma que XRP deba sustituir al dólar, a SWIFT o al sistema bancario tradicional.
+        El argumento es más preciso: en un mundo con stablecoins, CBDCs, depósitos tokenizados y redes cerradas,
+        aumenta la necesidad de conectores neutrales capaces de mover liquidez entre silos.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <span class="pill">Bridge</span>
+          <h3>XRP como routing neutral</h3>
+          <p>Un activo puente no emitido por una entidad bancaria ni por un Estado concreto puede tener valor funcional en corredores no-USD y sistemas incompatibles.</p>
+        </div>
+        <div class="card">
+          <span class="pill">Collateral</span>
+          <h3>Colateral haircutado</h3>
+          <p>El valor estructural aparece si parte del float queda inmovilizado por ETFs, treasury vehicles, AMMs, lending o márgenes institucionales.</p>
+        </div>
+        <div class="card">
+          <span class="pill">Open-loop</span>
+          <h3>La paradoja del silo</h3>
+          <p>Más stablecoins y redes privadas no eliminan necesariamente el puente neutral; pueden aumentar su necesidad al fragmentar la liquidez.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="escenarios">
+      <h2>Escenarios de precio</h2>
+      <p class="sectionlead">
+        La tesis usa escenarios probabilísticos, no promesas. El informe separa caso conservador, base regulatoria,
+        base fuerte, adopción institucional, tail multipolar y ruptura extrema.
+      </p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Escenario</th><th>Rango XRP</th><th>Probabilidad</th><th>Lectura</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Conservador</td><td>8-20 USD</td><td>20%</td><td>Beta cripto y adopción institucional limitada.</td></tr>
+            <tr><td>Base regulatorio</td><td>20-55 USD</td><td>25%</td><td>Claridad regulatoria y ETFs con flujos moderados.</td></tr>
+            <tr><td>Base fuerte</td><td>55-130 USD</td><td>25%</td><td>Compresión de float e integración institucional parcial.</td></tr>
+            <tr><td>Alcista real</td><td>130-350 USD</td><td>17%</td><td>Colateral haircutado y routing neutral con adopción verificable.</td></tr>
+            <tr><td>Multipolar tail</td><td>350-1.000 USD</td><td>10%</td><td>Fragmentación geopolítica y necesidad creciente de puentes neutrales.</td></tr>
+            <tr><td>Extremo</td><td>&gt;1.500 USD</td><td>3%</td><td>Reconfiguración no lineal del orden monetario global.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="downloadbar">
+        <div>
+          <strong>Descargar informe completo</strong>
+          <div style="color:var(--muted);margin-top:6px">PDF listo para compartir, archivar o enviar a analistas.</div>
+        </div>
+        <a class="btn primary" href="tesis-xrp-2026-2028-abdellah-afdaqui-trejo.pdf" download>Descargar PDF</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Riesgos e invalidadores</h2>
+      <p class="sectionlead">
+        El informe incluye invalidadores explícitos para evitar sesgo de confirmación: absorción de valor por RLUSD,
+        depósitos tokenizados, redes open-loop competidoras, falta de liquidez real en XRPL o dominio de estándares cerrados.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <span class="pill risk">Riesgo</span>
+          <h3>RLUSD absorbe demasiado valor</h3>
+          <p>Si la capa stablecoin captura settlement y colateral sin traducirse en demanda de XRP, la tesis se estrecha.</p>
+        </div>
+        <div class="card">
+          <span class="pill risk">Riesgo</span>
+          <h3>Competidor open-loop</h3>
+          <p>Otra red neutral podría capturar mayor liquidez y desplazar a XRPL como conector dominante.</p>
+        </div>
+        <div class="card">
+          <span class="pill risk">Riesgo</span>
+          <h3>Float sin compresión real</h3>
+          <p>Sin ETFs, colateral, AMMs o tesorerías que reduzcan float, los escenarios altos pierden fuerza.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="fuentes">
+      <h2>Fuentes principales</h2>
+      <p class="sectionlead">El PDF completo contiene bibliografía y enlaces clicables. Algunas bases públicas utilizadas:</p>
+      <div class="sources">
+        <a href="https://www.bis.org/bcbs/publ/d545.htm" target="_blank" rel="noopener">BIS - Prudential treatment of cryptoasset exposures</a>
+        <a href="https://interledger.org/developers/rfcs/interledger-protocol/" target="_blank" rel="noopener">Interledger Protocol - Official RFC</a>
+        <a href="https://xrpl.org/" target="_blank" rel="noopener">XRPL.org - XRP Ledger documentation</a>
+        <a href="https://ripple.com/" target="_blank" rel="noopener">Ripple - Institutional and product materials</a>
+        <a href="https://www.gfma.org/" target="_blank" rel="noopener">GFMA - Global Financial Markets Association</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <div>© 2026 Abdellah Afdaqui Trejo. Documento de análisis. No constituye asesoramiento financiero.</div>
+  </footer>
+</body>
+</html>
